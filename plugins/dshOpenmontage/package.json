@@ -1,0 +1,47 @@
+{
+  "name": "dsh-openmontage",
+  "version": "0.1.0",
+  "description": "DSH OpenMontage 侧栏：在 DSH 右侧 Sidebar 的「更多工具」里打开 OpenMontage（开源代理化视频制作系统的 Remotion Studio），免切换窗口；附带连通性探测、可切换的本地反向代理与设置卡片。零运行时依赖。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "openmontage",
+    "sidebar",
+    "remotion"
+  ],
+  "license": "MIT",
+  "author": "WREQI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WREQI/OpenMontage.git",
+    "directory": "plugins/dshOpenmontage"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}
